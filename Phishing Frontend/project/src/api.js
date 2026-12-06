@@ -1,20 +1,8 @@
-// ============================================================
-//  API CONFIGURATION  —  EDIT THIS FILE ONLY
-//
-//  Replace the placeholder below with the URL of your existing
-//  Python backend endpoint that accepts a POST request with a
-//  website URL and returns the prediction as JSON.
-//
-//  Example: 'http://localhost:5000/predict'
-// ============================================================
-export const API_ENDPOINT = 'http://localhost:5000/predict'; // <-- PLACEHOLDER: put your backend endpoint here
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+export const API_ENDPOINT = `${API_BASE_URL}/predict`;
 
 /**
  * Sends the URL to the Python backend and returns its response.
- * Expects the backend to return JSON such as:
- *   { "prediction": "phishing", "confidence": 0.93 }
- * Field names "result", "label", "status", "confidence",
- * "probability" or "score" are also recognised.
  */
 export async function scanWebsite(url) {
   const response = await fetch(API_ENDPOINT, {
