@@ -10,29 +10,11 @@ vector = pickle.load(open("vectorizer.pkl", 'rb'))
 model = pickle.load(open("phishing.pkl", 'rb'))
 
 
-@app.route("/", methods=['GET', 'POST'])
-def index():
-    if request.method == "POST":
-        url = request.form['url']
-        # print(url)
-        
-        cleaned_url = re.sub(r'^https?://(www\.)?', '', url)
-        # print(cleaned_url)
-        
-        predict = model.predict(vector.transform([cleaned_url]))[0]
-        # print(predict)
-        
-        if predict == 'bad':
-            predict = "This is a Phishing website !!"
-        elif predict == 'good':
-            predict = "This is healthy and good website !!"
-        else:
-            predict = "Something went wrong !!"
-        
-        return render_template("index.html", predict=predict)
-    
-    else:
-        return render_template("index.html")
+@app.route("/")
+def home():
+    return jsonify({
+        "message": "Phishing Website Detection API is running!"
+    })
 
 
 @app.route("/predict", methods=["POST"])
